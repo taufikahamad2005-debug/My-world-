@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">Voice Club</string>
+    <string name="tab_room">Room</string>
+    <string name="tab_explore">Explore</string>
+    <string name="section_my_room">My Room</string>
+    <string name="section_recommended_room">Recommended Room</string>
+    <string name="speaking_on_mic">is speaking on Mic</string>
+    <string name="hourly_rank">Hourly Rank</string>
+    <string name="grab_the_top">Grab the Top</string>
+    <string name="gift_promo_banner">Send the top gift could get top exposure!</string>
+    <string name="send_gift">Send</string>
+    <string name="game_lobby_title">GAME LOBBY</string>
+    <string name="room_details_tab">Room Details</string>
+    <string name="event_tab">Event</string>
+    <string name="member_tab">Member</string>
+    <string name="joined_label">Joined</string>
+    <string name="join_room_label">Join Room</string>
+    <string name="store_label">Store</string>
+    <string name="spin_now">SPIN</string>
+    <string name="recharge_title">Demo Diamond Recharge</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "Voice Club",
+  "description": "Real-time 3D interactive Voice Club with live 3D voice room stage, 3D gift animations, tilt profile cards, room details, and a 3D spinning prize wheel game lobby.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

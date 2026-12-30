@@ -1,0 +1,846 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated user profile, display handle, avatar styling, and demo diamond wallet.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching the document ID." },
+        "numericId": { "type": "string", "description": "Permanent unique 7-digit numeric User ID (1000000-9999999)." },
+        "email": { "type": "string", "description": "Lowercase Google account email used for admin lookup." },
+        "nickname": { "type": "string", "description": "Editable public display name." },
+        "initials": { "type": "string", "description": "1-3 character avatar initials." },
+        "avatarStartHex": { "type": "integer", "description": "ARGB start color of avatar gradient." },
+        "avatarEndHex": { "type": "integer", "description": "ARGB end color of avatar gradient." },
+        "photoURL": { "type": "string", "description": "Optional compressed 300x300 WebP/JPEG data URL for user profile DP." },
+        "country": { "type": "string", "description": "Country label shown on profile card." },
+        "bio": { "type": "string", "description": "Short editable user bio." },
+        "genderAge": { "type": "string", "description": "Optional gender/age badge text." },
+        "diamonds": { "type": "integer", "description": "Diamond/coin wallet balance." },
+        "coins": { "type": "integer", "description": "Optional mirrored coin wallet balance synced with diamonds on recharge approval." },
+        "knightXp": { "type": "integer", "description": "Knight XP earned from gifts." },
+        "todaysPrize": { "type": "integer", "description": "Cumulative food-ring game winnings." },
+        "svipLevel": { "type": "integer", "description": "Active SVIP membership tier (0 = none, 1-10 = SVIP 1 to SVIP 10)." },
+        "equippedFrame": { "type": "string", "description": "Active VIP animated avatar frame ID equipped by the user." },
+        "isOfficialReseller": { "type": "boolean", "description": "Whether the user holds the Official Diamond Reseller role." },
+        "resellerTitle": { "type": "string", "description": "Verified badge title for Official Resellers." },
+        "resellerStock": { "type": "integer", "description": "Separate business recharge stock wallet balance (never mixed with personal gifting diamonds)." },
+        "totalCustomerRecharges": { "type": "integer", "description": "Total completed customer recharges executed by this reseller." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "nickname",
+        "initials",
+        "avatarStartHex",
+        "avatarEndHex",
+        "country",
+        "bio",
+        "genderAge",
+        "diamonds",
+        "knightXp",
+        "todaysPrize",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ClockSyncProbe": {
+      "title": "ClockSyncProbe",
+      "description": "User-owned server timestamp probe used to compute local-to-server clock offset.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "serverTime": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "serverTime"]
+    },
+    "VoiceRoom": {
+      "title": "VoiceRoom",
+      "description": "Shared Voice Club room metadata and active 3D stage lighting theme.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "voiceClubId": { "type": "string" },
+        "title": { "type": "string" },
+        "headline": { "type": "string" },
+        "category": { "type": "string" },
+        "roomState": { "type": "string", "enum": ["active"] },
+        "stageTheme": { "type": "string", "enum": ["SUNSET", "NEON", "ROYAL"] },
+        "backgroundThemeId": { "type": "string", "enum": ["obsidian_gold_palace", "midnight_royal_starfield", "crimson_velvet_vip", "emerald_sultanate", "celestial_imperial_aurora"] },
+        "roomLevel": { "type": "integer" },
+        "ownerId": { "type": "string" },
+        "hostAuthUid": { "type": "string", "description": "Permanent Firebase Auth UID of the room creator." },
+        "hostNumericId": { "type": "string", "description": "Permanent 7-digit numeric User ID of the room creator." },
+        "roomAvatar": { "type": "string", "description": "Optional compressed 400x400 WebP/JPEG data URL for room cover DP." },
+        "isPrivate": { "type": "boolean", "description": "Whether this room is protected by a 4-digit numeric PIN lock." },
+        "roomPin": { "type": "string", "description": "4-digit numeric PIN when isPrivate is true, otherwise empty string." },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "roomId",
+        "voiceClubId",
+        "title",
+        "headline",
+        "category",
+        "roomState",
+        "stageTheme",
+        "roomLevel",
+        "ownerId",
+        "updatedAt"
+      ]
+    },
+    "RoomPresence": {
+      "title": "RoomPresence",
+      "description": "Live member heartbeat inside a room without private PII.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "numericId": { "type": "string", "description": "Permanent 7-digit numeric User ID." },
+        "roomId": { "type": "string" },
+        "nickname": { "type": "string" },
+        "initials": { "type": "string" },
+        "avatarStartHex": { "type": "integer" },
+        "avatarEndHex": { "type": "integer" },
+        "photoURL": { "type": "string", "description": "Optional user profile DP data URL." },
+        "country": { "type": "string" },
+        "bio": { "type": "string" },
+        "genderAge": { "type": "string" },
+        "peerId": { "type": "string" },
+        "svipLevel": { "type": "integer" },
+        "online": { "type": "boolean" },
+        "lastSeenAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "roomId",
+        "nickname",
+        "initials",
+        "avatarStartHex",
+        "avatarEndHex",
+        "country",
+        "bio",
+        "genderAge",
+        "peerId",
+        "online",
+        "lastSeenAt"
+      ]
+    },
+    "MicSeatDoc": {
+      "title": "MicSeatDoc",
+      "description": "Real-time state of one of the 12 fixed (4x3) mic seats.",
+      "type": "object",
+      "properties": {
+        "seatNumber": { "type": "integer" },
+        "roomId": { "type": "string" },
+        "occupantUid": { "type": "string" },
+        "numericId": { "type": "string", "description": "Permanent 7-digit numeric User ID of seated speaker." },
+        "occupantName": { "type": "string" },
+        "initials": { "type": "string" },
+        "avatarStartHex": { "type": "integer" },
+        "avatarEndHex": { "type": "integer" },
+        "photoURL": { "type": "string", "description": "Optional seated user profile DP data URL." },
+        "country": { "type": "string" },
+        "bio": { "type": "string" },
+        "genderAge": { "type": "string" },
+        "peerId": { "type": "string" },
+        "svipLevel": { "type": "integer" },
+        "muted": { "type": "boolean" },
+        "hostMuted": { "type": "boolean" },
+        "locked": { "type": "boolean" },
+        "isSpeaking": { "type": "boolean", "description": "Live voice activity flag for the seated speaker." },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "seatNumber",
+        "roomId",
+        "occupantUid",
+        "occupantName",
+        "initials",
+        "avatarStartHex",
+        "avatarEndHex",
+        "country",
+        "bio",
+        "genderAge",
+        "peerId",
+        "muted",
+        "hostMuted",
+        "locked",
+        "updatedAt"
+      ]
+    },
+    "ChatMessageDoc": {
+      "title": "ChatMessageDoc",
+      "description": "Live chat or gift log message posted by an authenticated room member.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "authorUid": { "type": "string" },
+        "authorName": { "type": "string" },
+        "initials": { "type": "string" },
+        "avatarStartHex": { "type": "integer" },
+        "avatarEndHex": { "type": "integer" },
+        "photoURL": { "type": "string", "description": "Optional message author profile DP data URL." },
+        "roleBadge": { "type": "string" },
+        "text": { "type": "string" },
+        "giftLog": { "type": "boolean" },
+        "giftEmoji": { "type": "string" },
+        "luckyPocketId": { "type": "string", "description": "Optional ID of an attached Lucky Pocket drop card." },
+        "svipLevel": { "type": "integer" },
+        "entryBanner": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "roomId",
+        "authorUid",
+        "authorName",
+        "initials",
+        "avatarStartHex",
+        "avatarEndHex",
+        "roleBadge",
+        "text",
+        "giftLog",
+        "giftEmoji",
+        "createdAt"
+      ]
+    },
+    "GiftEventDoc": {
+      "title": "GiftEventDoc",
+      "description": "Live 3D gift animation event broadcast to all users in a room.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "senderUid": { "type": "string" },
+        "senderName": { "type": "string" },
+        "giftId": { "type": "string" },
+        "targetSeatIndex": { "type": "integer" },
+        "quantity": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "roomId",
+        "senderUid",
+        "senderName",
+        "giftId",
+        "targetSeatIndex",
+        "quantity",
+        "createdAt"
+      ]
+    },
+    "GameRoundDoc": {
+      "title": "GameRoundDoc",
+      "description": "Immutable shared winning outcome for a global 25-second food-ring round.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "roundNumber": { "type": "integer" },
+        "seed": { "type": "string" },
+        "winningSlot": { "type": "integer" },
+        "settled": { "type": "boolean" },
+        "createdByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "roomId",
+        "roundNumber",
+        "seed",
+        "winningSlot",
+        "settled",
+        "createdByUid",
+        "createdAt"
+      ]
+    },
+    "RoundBetDoc": {
+      "title": "RoundBetDoc",
+      "description": "Per-player food-ring bets (max 6 slots) and payout for a specific global round.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "roundNumber": { "type": "integer" },
+        "userId": { "type": "string" },
+        "nickname": { "type": "string" },
+        "initials": { "type": "string" },
+        "avatarStartHex": { "type": "integer" },
+        "avatarEndHex": { "type": "integer" },
+        "slot0": { "type": "integer" },
+        "slot1": { "type": "integer" },
+        "slot2": { "type": "integer" },
+        "slot3": { "type": "integer" },
+        "slot4": { "type": "integer" },
+        "slot5": { "type": "integer" },
+        "slot6": { "type": "integer" },
+        "slot7": { "type": "integer" },
+        "activeSlotCount": { "type": "integer" },
+        "totalBet": { "type": "integer" },
+        "payout": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "roomId",
+        "roundNumber",
+        "userId",
+        "nickname",
+        "initials",
+        "avatarStartHex",
+        "avatarEndHex",
+        "slot0",
+        "slot1",
+        "slot2",
+        "slot3",
+        "slot4",
+        "slot5",
+        "slot6",
+        "slot7",
+        "activeSlotCount",
+        "totalBet",
+        "payout",
+        "updatedAt"
+      ]
+    },
+    "LuckyPocketDoc": {
+      "title": "LuckyPocketDoc",
+      "description": "Real-time Lucky Pocket diamond drop pool inside a Voice Club room.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "pocketId": { "type": "string" },
+        "senderUid": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderInitials": { "type": "string" },
+        "senderAvatarStartHex": { "type": "integer" },
+        "senderAvatarEndHex": { "type": "integer" },
+        "message": { "type": "string" },
+        "totalDiamonds": { "type": "integer" },
+        "totalCount": { "type": "integer" },
+        "remainingDiamonds": { "type": "integer" },
+        "remainingCount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["active", "finished"] },
+        "topClaimerUid": { "type": "string" },
+        "topClaimerName": { "type": "string" },
+        "topClaimAmount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "roomId",
+        "pocketId",
+        "senderUid",
+        "senderName",
+        "senderInitials",
+        "senderAvatarStartHex",
+        "senderAvatarEndHex",
+        "message",
+        "totalDiamonds",
+        "totalCount",
+        "remainingDiamonds",
+        "remainingCount",
+        "status",
+        "topClaimerUid",
+        "topClaimerName",
+        "topClaimAmount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LuckyPocketClaimDoc": {
+      "title": "LuckyPocketClaimDoc",
+      "description": "Single immutable claim record proving a user grabbed a random share from a Lucky Pocket.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "pocketId": { "type": "string" },
+        "userId": { "type": "string" },
+        "nickname": { "type": "string" },
+        "initials": { "type": "string" },
+        "avatarStartHex": { "type": "integer" },
+        "avatarEndHex": { "type": "integer" },
+        "amount": { "type": "integer" },
+        "claimedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "roomId",
+        "pocketId",
+        "userId",
+        "nickname",
+        "initials",
+        "avatarStartHex",
+        "avatarEndHex",
+        "amount",
+        "claimedAt"
+      ]
+    },
+    "PaymentConfig": {
+      "title": "PaymentConfig",
+      "description": "Admin-managed Paytm Merchant UPI credentials and payment link URLs for INR coin recharge.",
+      "type": "object",
+      "properties": {
+        "upiId": { "type": "string", "description": "Merchant UPI ID (default paytm.s27wxi1@pty)." },
+        "merchantName": { "type": "string", "description": "Merchant payee display name (default Taufik Ahamad)." },
+        "defaultLink": { "type": "string", "description": "Default PayU HTTPS payment link URL." },
+        "universalPaymentUrl": { "type": "string", "description": "HTTPS universal payment link URL." },
+        "pack100Url": { "type": "string" },
+        "pack250Url": { "type": "string" },
+        "pack500Url": { "type": "string" },
+        "pack1000Url": { "type": "string" },
+        "pack5000Url": { "type": "string" },
+        "pack10000Url": { "type": "string" },
+        "updatedByUid": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "universalPaymentUrl",
+        "pack100Url",
+        "pack250Url",
+        "pack500Url",
+        "pack1000Url",
+        "pack5000Url",
+        "pack10000Url",
+        "updatedByUid",
+        "updatedAt"
+      ]
+    },
+    "RechargeOrder": {
+      "title": "RechargeOrder",
+      "description": "Real INR Diamond recharge payment proof order submitted with a 12-digit UTR for admin verification and atomic diamond crediting.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string" },
+        "uid": { "type": "string" },
+        "authUid": { "type": "string", "description": "Firebase Auth UID matching uid." },
+        "userNumericId": { "type": "string", "description": "Permanent 7-digit numeric User ID of requester." },
+        "userEmail": { "type": "string" },
+        "username": { "type": "string" },
+        "packageId": { "type": "string" },
+        "baseCoins": { "type": "integer" },
+        "bonusCoins": { "type": "integer" },
+        "packageCoins": { "type": "integer" },
+        "packageDiamonds": { "type": "integer", "description": "Number of Diamonds in the selected ₹110–₹1,100 package (1,000,000 [10L] to 10,000,000 [1Cr])." },
+        "amountINR": { "type": "integer" },
+        "paymentRef": { "type": "string", "description": "12-digit UTR / Payment Reference ID." },
+        "utr": { "type": "string", "description": "12-digit UTR matching paymentRef." },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "reviewedByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "timestamp": { "type": "string", "format": "date-time", "description": "Server timestamp recorded on order creation." }
+      },
+      "required": [
+        "orderId",
+        "uid",
+        "username",
+        "packageId",
+        "baseCoins",
+        "bonusCoins",
+        "packageCoins",
+        "amountINR",
+        "paymentRef",
+        "status",
+        "reviewedByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserIdIndex": {
+      "title": "UserIdIndex",
+      "description": "Permanent public lookup index mapping a unique 7-digit numeric User ID to an Auth UID and non-PII display preview.",
+      "type": "object",
+      "properties": {
+        "numericId": { "type": "string" },
+        "authUid": { "type": "string" },
+        "nickname": { "type": "string" },
+        "initials": { "type": "string" },
+        "avatarStartHex": { "type": "integer" },
+        "avatarEndHex": { "type": "integer" },
+        "photoURL": { "type": "string", "description": "Optional public profile DP data URL." },
+        "country": { "type": "string" },
+        "bio": { "type": "string" },
+        "genderAge": { "type": "string" },
+        "svipLevel": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["numericId", "authUid", "createdAt", "updatedAt"]
+    },
+    "RoomIdIndex": {
+      "title": "RoomIdIndex",
+      "description": "Permanent uniqueness index reserving a 6-digit numeric Room ID.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "hostNumericId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "ownerId", "createdAt"]
+    },
+    "FollowTarget": {
+      "title": "FollowTarget",
+      "description": "Non-PII followed user reference under /users/{uid}/following/{targetUid}.",
+      "type": "object",
+      "properties": {
+        "targetUid": { "type": "string" },
+        "numericId": { "type": "string" },
+        "nickname": { "type": "string" },
+        "initials": { "type": "string" },
+        "avatarStartHex": { "type": "integer" },
+        "avatarEndHex": { "type": "integer" },
+        "photoURL": { "type": "string" },
+        "svipLevel": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["targetUid", "nickname", "initials", "avatarStartHex", "avatarEndHex", "createdAt"]
+    },
+    "FollowerEdge": {
+      "title": "FollowerEdge",
+      "description": "Non-PII follower reference under /users/{targetUid}/followers/{followerUid}.",
+      "type": "object",
+      "properties": {
+        "followerUid": { "type": "string" },
+        "numericId": { "type": "string" },
+        "nickname": { "type": "string" },
+        "initials": { "type": "string" },
+        "avatarStartHex": { "type": "integer" },
+        "avatarEndHex": { "type": "integer" },
+        "photoURL": { "type": "string" },
+        "svipLevel": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["followerUid", "nickname", "initials", "avatarStartHex", "avatarEndHex", "createdAt"]
+    },
+    "GlobalPresence": {
+      "title": "GlobalPresence",
+      "description": "Live user online and active room presence document.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "numericId": { "type": "string" },
+        "nickname": { "type": "string" },
+        "initials": { "type": "string" },
+        "avatarStartHex": { "type": "integer" },
+        "avatarEndHex": { "type": "integer" },
+        "photoURL": { "type": "string" },
+        "svipLevel": { "type": "integer" },
+        "equippedFrame": { "type": "string" },
+        "isOnline": { "type": "boolean" },
+        "currentRoomId": { "type": "string" },
+        "currentRoomTitle": { "type": "string" },
+        "lastActive": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "nickname", "initials", "avatarStartHex", "avatarEndHex", "isOnline", "currentRoomId", "currentRoomTitle", "lastActive"]
+    },
+    "SvipOrder": {
+      "title": "SvipOrder",
+      "description": "Real INR SVIP 1-10 membership order with 12-digit UTR for admin verification.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string" },
+        "uid": { "type": "string" },
+        "authUid": { "type": "string" },
+        "userNumericId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "username": { "type": "string" },
+        "svipLevel": { "type": "integer" },
+        "amountINR": { "type": "integer" },
+        "paymentRef": { "type": "string" },
+        "utr": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "reviewedByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "uid", "username", "svipLevel", "amountINR", "paymentRef", "status", "reviewedByUid", "createdAt", "updatedAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Real-time gift contribution entry for Room and Global Daily/Weekly Top Gifters leaderboards.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "numericId": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "initials": { "type": "string" },
+        "avatarStartHex": { "type": "integer" },
+        "avatarEndHex": { "type": "integer" },
+        "svipLevel": { "type": "integer" },
+        "nobilityRank": { "type": "string" },
+        "equippedFrame": { "type": "string" },
+        "totalDiamonds": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "totalDiamonds", "updatedAt"]
+    },
+    "UserFrameInventory": {
+      "title": "UserFrameInventory",
+      "description": "Owned VIP animated avatar mic frames and expiration timestamps (0 = permanent).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "ownedFrameIds": { "type": "array", "items": { "type": "string" } },
+        "frameExpiriesMs": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "ownedFrameIds", "frameExpiriesMs", "updatedAt"]
+    },
+    "UserThemeInventory": {
+      "title": "UserThemeInventory",
+      "description": "Owned luxury room background themes and expiration timestamps (0 = permanent).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "ownedThemeIds": { "type": "array", "items": { "type": "string" } },
+        "themeExpiriesMs": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "ownedThemeIds", "themeExpiriesMs", "updatedAt"]
+    },
+    "DailyCheckInState": {
+      "title": "DailyCheckInState",
+      "description": "7-day consecutive daily check-in streak state for a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "streakDay": { "type": "integer" },
+        "lastClaimDate": { "type": "string" },
+        "totalClaims": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "streakDay", "lastClaimDate", "totalClaims", "updatedAt"]
+    },
+    "DailyTasksState": {
+      "title": "DailyTasksState",
+      "description": "Daily VIP mission progress and claimed rewards keyed by YYYY-MM-DD.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "roomMinutes": { "type": "integer" },
+        "giftCount": { "type": "integer" },
+        "deliciousRounds": { "type": "integer" },
+        "socialActions": { "type": "integer" },
+        "claimedTaskIds": { "type": "array", "items": { "type": "string" } },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "roomMinutes", "giftCount", "deliciousRounds", "socialActions", "claimedTaskIds", "updatedAt"]
+    },
+    "OfficialReseller": {
+      "title": "OfficialReseller",
+      "description": "Public zero-PII verified official diamond reseller directory entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "numericId": { "type": "string" },
+        "nickname": { "type": "string" },
+        "initials": { "type": "string" },
+        "avatarStartHex": { "type": "integer" },
+        "avatarEndHex": { "type": "integer" },
+        "photoURL": { "type": "string" },
+        "svipLevel": { "type": "integer" },
+        "nobilityRank": { "type": "integer" },
+        "equippedFrame": { "type": "string" },
+        "resellerTitle": { "type": "string" },
+        "isSuperAdmin": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "nickname", "initials", "avatarStartHex", "avatarEndHex", "resellerTitle", "isSuperAdmin", "updatedAt"]
+    },
+    "DiamondTransfer": {
+      "title": "DiamondTransfer",
+      "description": "Immutable diamond transfer receipt created atomically by Official Resellers or Super Admin.",
+      "type": "object",
+      "properties": {
+        "transferId": { "type": "string" },
+        "senderUid": { "type": "string" },
+        "senderName": { "type": "string" },
+        "recipientUid": { "type": "string" },
+        "recipientName": { "type": "string" },
+        "recipientNumericId": { "type": "string" },
+        "amount": { "type": "integer" },
+        "note": { "type": "string" },
+        "isAdminMint": { "type": "boolean" },
+        "senderNewDiamonds": { "type": "integer" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["transferId", "senderUid", "senderName", "recipientUid", "recipientName", "recipientNumericId", "amount", "note", "isAdminMint", "senderNewDiamonds", "timestamp"]
+    },
+    "ResellerLedger": {
+      "title": "ResellerLedger",
+      "description": "Immutable 2-tier reseller stock load, stock deduction, and customer recharge ledger entry.",
+      "type": "object",
+      "properties": {
+        "txId": { "type": "string" },
+        "type": { "type": "string", "description": "ADMIN_STOCK_LOAD, ADMIN_STOCK_DEDUCT, or CUSTOMER_RECHARGE." },
+        "fromUid": { "type": "string" },
+        "fromName": { "type": "string" },
+        "toUid": { "type": "string" },
+        "toNumericId": { "type": "string" },
+        "toName": { "type": "string" },
+        "amount": { "type": "integer" },
+        "note": { "type": "string" },
+        "isAdminMint": { "type": "boolean" },
+        "senderNewStock": { "type": "integer" },
+        "targetNewStock": { "type": "integer" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["txId", "type", "fromUid", "fromName", "toUid", "toNumericId", "toName", "amount", "note", "isAdminMint", "senderNewStock", "targetNewStock", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile and wallet."
+    },
+    "/userIds/{numericId}": {
+      "schema": { "$ref": "#/entities/UserIdIndex" },
+      "description": "Unique 7-digit numeric User ID lookup index (no PII)."
+    },
+    "/roomIds/{roomId}": {
+      "schema": { "$ref": "#/entities/RoomIdIndex" },
+      "description": "Unique 6-digit numeric Room ID reservation index."
+    },
+    "/users/{userId}/clock/{docId}": {
+      "schema": { "$ref": "#/entities/ClockSyncProbe" },
+      "description": "Owner-only server timestamp probe for global clock sync."
+    },
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/VoiceRoom" },
+      "description": "Shared active Voice Club rooms."
+    },
+    "/rooms/{roomId}/presence/{userId}": {
+      "schema": { "$ref": "#/entities/RoomPresence" },
+      "description": "Live online room members."
+    },
+    "/rooms/{roomId}/seats/{seatId}": {
+      "schema": { "$ref": "#/entities/MicSeatDoc" },
+      "description": "10 live 3D mic pedestals per room."
+    },
+    "/rooms/{roomId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessageDoc" },
+      "description": "Live chat stream for a room."
+    },
+    "/rooms/{roomId}/gifts/{giftEventId}": {
+      "schema": { "$ref": "#/entities/GiftEventDoc" },
+      "description": "Live 3D gift animation broadcast events."
+    },
+    "/rooms/{roomId}/luckyPockets/{pocketId}": {
+      "schema": { "$ref": "#/entities/LuckyPocketDoc" },
+      "description": "Real-time Lucky Pocket diamond drops in a room."
+    },
+    "/rooms/{roomId}/luckyPockets/{pocketId}/claims/{userId}": {
+      "schema": { "$ref": "#/entities/LuckyPocketClaimDoc" },
+      "description": "Immutable one-per-user claim receipts for a Lucky Pocket."
+    },
+    "/rooms/{roomId}/rounds/{roundId}": {
+      "schema": { "$ref": "#/entities/GameRoundDoc" },
+      "description": "Shared synchronized 25s food-ring round results."
+    },
+    "/rooms/{roomId}/rounds/{roundId}/bets/{userId}": {
+      "schema": { "$ref": "#/entities/RoundBetDoc" },
+      "description": "Per-user bets and payouts for a synchronized round."
+    },
+    "/settings/paymentConfig": {
+      "schema": { "$ref": "#/entities/PaymentConfig" },
+      "description": "Admin-managed real payment link configuration (HTTPS only)."
+    },
+    "/rechargeOrders/{orderId}": {
+      "schema": { "$ref": "#/entities/RechargeOrder" },
+      "description": "User-submitted INR coin recharge payment proof orders awaiting admin approval."
+    },
+    "/users/{userId}/following/{targetUid}": {
+      "schema": { "$ref": "#/entities/FollowTarget" },
+      "description": "Users followed by userId."
+    },
+    "/users/{userId}/followers/{followerUid}": {
+      "schema": { "$ref": "#/entities/FollowerEdge" },
+      "description": "Users following userId."
+    },
+    "/presence/{userId}": {
+      "schema": { "$ref": "#/entities/GlobalPresence" },
+      "description": "Global online status and current room location for every user."
+    },
+    "/svipOrders/{orderId}": {
+      "schema": { "$ref": "#/entities/SvipOrder" },
+      "description": "User-submitted INR SVIP 1-10 membership orders awaiting admin approval."
+    },
+    "/leaderboards/rooms/{roomId}/daily/{dateKey}/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Room daily gift contribution leaderboard."
+    },
+    "/leaderboards/rooms/{roomId}/weekly/{weekKey}/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Room weekly gift contribution leaderboard."
+    },
+    "/leaderboards/global/all/daily/{dateKey}/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Global daily gift contribution leaderboard."
+    },
+    "/leaderboards/global/all/weekly/{weekKey}/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Global weekly gift contribution leaderboard."
+    },
+    "/users/{userId}/inventory/frames": {
+      "schema": { "$ref": "#/entities/UserFrameInventory" },
+      "description": "Owner-only VIP avatar mic frames inventory."
+    },
+    "/users/{userId}/inventory/themes": {
+      "schema": { "$ref": "#/entities/UserThemeInventory" },
+      "description": "Owner-only room background themes inventory."
+    },
+    "/users/{userId}/dailyCheckIn/state": {
+      "schema": { "$ref": "#/entities/DailyCheckInState" },
+      "description": "Owner-only 7-day daily check-in streak state."
+    },
+    "/users/{userId}/dailyTasks/{dateKey}": {
+      "schema": { "$ref": "#/entities/DailyTasksState" },
+      "description": "Owner-only daily VIP task progress and claims."
+    },
+    "/officialResellers/{userId}": {
+      "schema": { "$ref": "#/entities/OfficialReseller" },
+      "description": "Public zero-PII verified Official Diamond Sellers directory."
+    },
+    "/diamondTransfers/{transferId}": {
+      "schema": { "$ref": "#/entities/DiamondTransfer" },
+      "description": "Immutable diamond transfer receipts created by Official Resellers and Super Admin."
+    },
+    "/resellerLedger/{txId}": {
+      "schema": { "$ref": "#/entities/ResellerLedger" },
+      "description": "Immutable 2-tier reseller stock load, stock deduction, and customer recharge receipts."
+    },
+    "/rooms/{roomId}/bannedUsers/{targetUid}": {
+      "schema": {
+        "title": "RoomBan",
+        "type": "object",
+        "properties": {
+          "targetUid": { "type": "string" },
+          "bannedBy": { "type": "string" },
+          "reason": { "type": "string" },
+          "nickname": { "type": "string" },
+          "numericId": { "type": "string" },
+          "initials": { "type": "string" },
+          "avatarStartHex": { "type": "integer" },
+          "avatarEndHex": { "type": "integer" },
+          "photoURL": { "type": "string" },
+          "timestamp": { "type": "string", "format": "date-time" }
+        },
+        "required": ["targetUid", "bannedBy", "reason", "nickname", "initials", "avatarStartHex", "avatarEndHex", "timestamp"]
+      },
+      "description": "Permanent per-room ban list managed by Room Host, Owner, or Super Admin."
+    },
+    "/rooms/{roomId}/kicks/{targetUid}": {
+      "schema": {
+        "title": "RoomKick",
+        "type": "object",
+        "properties": {
+          "roomId": { "type": "string" },
+          "targetUid": { "type": "string" },
+          "kickedBy": { "type": "string" },
+          "reason": { "type": "string" },
+          "isBan": { "type": "boolean" },
+          "timestamp": { "type": "string", "format": "date-time" }
+        },
+        "required": ["roomId", "targetUid", "kickedBy", "reason", "isBan", "timestamp"]
+      },
+      "description": "Real-time kick/ban signal pushing targeted users immediately back to the Lobby."
+    }
+  }
+}

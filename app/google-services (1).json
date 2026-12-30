@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "450198203209",
+    "project_id": "voice-club-bdfce",
+    "storage_bucket": "voice-club-bdfce.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:450198203209:android:ba08f017198edea8c44898",
+        "android_client_info": {
+          "package_name": "Com.voiceclub.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBIVoDuPGHyVIjTpMDUBJjGNjbZ23UuyWY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
